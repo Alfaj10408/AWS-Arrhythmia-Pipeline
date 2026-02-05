@@ -1,0 +1,16 @@
+# Core ML
+torch>=2.0.0
+numpy>=1.23.0
+
+# Inference & preprocessing
+scipy>=1.10.0
+
+# Cloud & deployment
+sagemaker>=2.200.0
+boto3>=1.28.0
+
+# Streaming & HTTP
+requests>=2.31.0
+
+# Utilities
+pyyaml>=6.0

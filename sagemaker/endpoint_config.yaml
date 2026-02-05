@@ -1,0 +1,46 @@
+# ============================================================
+# SageMaker Endpoint Configuration
+# Cloud-Native Arrhythmia Monitoring Pipeline
+# ============================================================
+
+endpoint:
+  name: arrhythmia-monitoring-endpoint
+  region: us-east-1
+
+model:
+  name: arrhythmia-monitoring-model
+  container:
+    image_uri: <YOUR_ECR_URI>/arrhythmia-inference:latest
+    mode: SingleModel
+    environment:
+      SAGEMAKER_PROGRAM: inference/predictor.py
+      SAGEMAKER_CONTAINER_LOG_LEVEL: "20"
+      SAGEMAKER_REGION: us-east-1
+
+compute:
+  instance_type: ml.m5.large
+  initial_instance_count: 1
+  volume_size_gb: 10
+
+autoscaling:
+  enabled: true
+  min_capacity: 1
+  max_capacity: 4
+  target_invocations_per_instance: 60
+
+latency:
+  max_p95_ms: 150
+  max_p99_ms: 300
+
+monitoring:
+  enable_cloudwatch: true
+  log_latency_metrics: true
+  log_invocations: true
+
+security:
+  enable_network_isolation: true
+  enable_encryption_at_rest: true
+
+logging:
+  log_level: INFO
+  enable_request_logging: true
